@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.venv-research/
+.idea/
+.DS_Store
+# private research: source PDFs, extracted text, page images and notes
+docs/research/
+geometry-research-tools.zip
+
+# internal planning, not for the public repo
+docs/PROJECT_BRIEF.md
+docs/EMAIL_DRAFT_cs.md
+START_PROMPT.md
+openspec/changes/archive/

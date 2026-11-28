@@ -1,0 +1,20 @@
+:root {
+  --bg: #f6f9f9;
+  --surface: #ffffff;
+  --ink: #12302f;
+  --ink-soft: #4d6a69;
+  --line: #d5e3e2;
+  --teal-900: #0b3d3b;
+  --teal-700: #0f6b66;
+  --teal-500: #1f9a92;
+  --teal-100: #dff1ef;
+  --piece-teal: #3aa6a0;
+  --piece-blue: #5b8fd1;
+  --piece-amber: #e0a43a;
+  --piece-violet: #8c78c9;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgb(11 61 59 / 8%), 0 8px 24px rgb(11 61 59 / 8%);
+  --tap: 44px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+}

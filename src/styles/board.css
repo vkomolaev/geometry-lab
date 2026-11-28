@@ -1,0 +1,31 @@
+.board { display: block; width: 100%; height: auto; max-height: 70dvh; touch-action: none; user-select: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.board-bg { fill: transparent; }
+.board-grid line { stroke: var(--line); stroke-width: .03; }
+.board-target polygon { fill: var(--teal-100); stroke: var(--teal-500); stroke-width: .03; stroke-opacity: .5; }
+.piece-body { cursor: grab; outline: none; }
+.piece-body:active { cursor: grabbing; }
+.piece polygon { stroke: rgb(255 255 255 / 70%); stroke-width: .04; }
+.piece { fill-opacity: .92; transition: fill-opacity .15s; }
+.piece.is-free { fill-opacity: .75; }
+.piece-outline path { fill: none; stroke: var(--teal-900); stroke-width: .07; stroke-linecap: round; }
+.piece.is-selected .piece-outline path, .piece-body:focus-visible .piece-outline path { stroke: var(--teal-500); stroke-width: .11; }
+.rotate-handle { cursor: grab; }
+.rotate-handle line { stroke: var(--teal-500); stroke-width: .05; stroke-dasharray: .12 .1; pointer-events: none; }
+.rotate-handle circle { fill: #fff; stroke: var(--teal-500); stroke-width: .08; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.toolbar button { min-height: var(--tap); padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--teal-900); font: inherit; font-weight: 600; cursor: pointer; }
+.toolbar button:hover:not(:disabled) { background: var(--teal-100); }
+.toolbar button[aria-pressed='true'] { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
+.toolbar button:disabled { opacity: .45; cursor: not-allowed; }
+.cut-node { fill: var(--teal-900); pointer-events: none; transition: r .1s; }
+.cut-node.is-active { fill: var(--teal-500); }
+.cut-hit { fill: transparent; cursor: crosshair; }
+.cut-point { outline: none; }
+.cut-point:focus-visible .cut-hit { stroke: var(--teal-500); stroke-width: .07; }
+.cut-line { stroke-width: .12; stroke-linecap: round; pointer-events: none; }
+.cut-line.is-valid { stroke: var(--teal-500); }
+.cut-line.is-invalid { stroke: #c0453a; stroke-dasharray: .25 .2; }
+.cut-message { min-height: 1.6em; margin: 8px 0 0; color: var(--ink-soft); }
+.cut-hint { stroke: var(--piece-amber); stroke-width: .2; stroke-linecap: round; stroke-opacity: .8; pointer-events: none; }
+.board-hint polygon { fill: var(--piece-amber); fill-opacity: .35; stroke: var(--piece-amber); stroke-width: .06; stroke-dasharray: .2 .15; pointer-events: none; }
+.target-label { font-size: .5px; font-weight: 700; fill: var(--teal-700); letter-spacing: .02px; pointer-events: none; }

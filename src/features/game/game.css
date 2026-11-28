@@ -1,0 +1,29 @@
+.game { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.game-side { display: grid; gap: 12px; }
+.area { margin: 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--teal-900); }
+.status { margin: 0; padding: 14px; border-radius: 10px; background: var(--teal-100); color: var(--teal-900); min-height: 3.2em; }
+.status.is-error { background: #fbe9e6; color: #7a2a21; }
+.status.is-success { background: var(--teal-700); color: #fff; font-weight: 600; }
+.toolbar .primary { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
+.toolbar .primary:hover:not(:disabled) { background: var(--teal-900); }
+.game-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 8px; }
+.game-head .puzzle-picker { margin-bottom: 0; }
+.game-switch { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.game-switch button { min-height: var(--tap); padding: 0 16px; border: 0; border-radius: 999px; background: none; font: inherit; font-weight: 600; color: var(--teal-900); cursor: pointer; }
+.game-switch button[aria-pressed='true'] { background: var(--teal-900); color: #fff; }
+.puzzle-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 16px; }
+.level-title { margin-right: 8px; color: var(--teal-900); }
+@media (max-width: 520px) { .level-title { flex-basis: 100%; } }
+.puzzle-picker button { flex: none; min-width: var(--tap); min-height: var(--tap); padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: inherit; font-weight: 600; color: var(--teal-900); cursor: pointer; }
+.puzzle-picker button[aria-pressed='true'] { background: var(--teal-900); border-color: var(--teal-900); color: #fff; }
+.solved .board { box-shadow: 0 0 0 3px var(--teal-500), var(--shadow); }
+@media (max-width: 900px) { .game { grid-template-columns: minmax(0, 1fr); } }
+.game-goal, .game-step { grid-column: 1 / -1; margin: 0; }
+.game-goal { font-weight: 600; color: var(--teal-900); }
+.game-step { margin-top: -16px; color: var(--ink-soft); }
+.game-step strong { color: var(--teal-700); }
+.game-step.is-done strong, .game-step.is-done { color: var(--teal-700); font-weight: 600; }
+.is-blinking .piece { animation: piece-blink .4s ease-in-out 3; }
+@keyframes piece-blink { 50% { fill-opacity: .25; } }
+.assembly-board { margin: 0 auto; width: 100%; }
+.assembly-board .board { max-height: none; }
