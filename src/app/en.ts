@@ -119,7 +119,7 @@ export const en: Strings = {
     start: 'Start the test',
     task: (i: number, n: number) => `Task ${i} of ${n}`,
     goal: { triangle: 'an equilateral triangle', hexagon: 'a regular hexagon' },
-    prompt: (target: string) => `Split the shape with one cut so that both pieces can form ${target}. Choose two numbered points.`,
+    prompt: (target: string) => `Split the shape with one cut so that the two pieces fit together into ${target}. Choose two numbered points.`,
     point: (n: number) => `Point ${n}`,
     chosen: (a: number, b: number) => `Proposed cut: ${a} – ${b}`,
     chooseTwo: 'Choose two points.',
