@@ -43,7 +43,10 @@ function CutLine({ pick, className }: { pick: Pick; className: string }) {
 }
 
 function Review({ task, index, pick }: { task: TestTask; index: number; pick: Pick }) {
-  const solution = useMemo(() => solvingCuts(task.polygon, task.target)[0], [task]);
+  const solution = useMemo(() => {
+    const all = solvingCuts(task.polygon, task.target);
+    return all.find((c) => isCorrect({ ...task, answerKey: [c.cut] }, pick)) ?? all[0];
+  }, [task, pick]);
   const start = useMemo<PieceState[]>(() => solution.parts.map((p, i) => pieceAt(i ? 'B' : 'A', p, { k: 0, dq: 0, dr: 0 }, i)), [solution]);
   const end = useMemo<PieceState[]>(() => solution.parts.map((p, i) => pieceAt(i ? 'B' : 'A', p, solution.tiling[i], i)), [solution]);
   const view = useMemo(() => fitView([task.polygon, task.target], 1.2), [task]);
@@ -71,7 +74,7 @@ function Review({ task, index, pick }: { task: TestTask; index: number; pick: Pi
             target={task.target}
             disabled
             label={t.test.replay}
-            above={shown === start || !playing ? <><CutLine pick={pick} className={`review-cut is-user${isCorrect(task, pick) ? ' is-correct' : ''}`} /><CutLine pick={correctPick} className="review-cut is-correct-cut" /></> : null}
+            above={shown === start ? <><CutLine pick={pick} className={`review-cut is-user${isCorrect(task, pick) ? ' is-correct' : ''}`} /><CutLine pick={correctPick} className="review-cut is-correct-cut" /></> : null}
           />
           <p className="test-legend"><span className="swatch is-user" /> {t.test.yourCut} <span className="swatch is-correct-cut" /> {t.test.correctCut}</p>
         </>
