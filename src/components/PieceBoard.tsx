@@ -211,18 +211,16 @@ interface ToolbarProps {
   onUndo?: () => void;
   onReset?: () => void;
   /** Buttons placed before the rotate controls. */
-  children?: ReactNode;
   /** Buttons placed after the shared controls. */
   after?: ReactNode;
 }
 
-export function BoardToolbar({ state, dispatch, showGrid, onToggleGrid, canUndo, onUndo, onReset, children, after }: ToolbarProps) {
+export function BoardToolbar({ state, dispatch, showGrid, onToggleGrid, canUndo, onUndo, onReset, after }: ToolbarProps) {
   const sel = state.selected;
   return (
     <div className="toolbar" role="toolbar" aria-label={t.aria.tools}>
-      {children}
-      <button type="button" disabled={!sel} onClick={() => sel && dispatch({ type: 'rotate', id: sel, steps: 1 })} aria-label={t.aria.rotateLeft}>↺ {t.controls.rotate}</button>
-      <button type="button" disabled={!sel} onClick={() => sel && dispatch({ type: 'rotate', id: sel, steps: -1 })} aria-label={t.aria.rotateRight}>{t.controls.rotate} ↻</button>
+      <button type="button" className="icon" disabled={!sel} onClick={() => sel && dispatch({ type: 'rotate', id: sel, steps: 1 })} aria-label={t.aria.rotateLeft} title={t.aria.rotateLeft}>↺</button>
+      <button type="button" className="icon" disabled={!sel} onClick={() => sel && dispatch({ type: 'rotate', id: sel, steps: -1 })} aria-label={t.aria.rotateRight} title={t.aria.rotateRight}>↻</button>
       <button type="button" aria-pressed={showGrid} onClick={onToggleGrid}>{t.controls.grid}</button>
       <button type="button" disabled={!(canUndo ?? state.history.length > 0)} onClick={onUndo ?? (() => dispatch({ type: 'undo' }))}>{t.controls.undo}</button>
       {after}

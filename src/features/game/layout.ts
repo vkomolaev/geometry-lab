@@ -64,5 +64,5 @@ export function layoutAssembly(outline: Shape, pieces: readonly Shape[], row = N
   });
   const view = fitView(placed, 0.6);
   // Extra headroom keeps the target caption inside the board.
-  return { starts, view: { ...view, h: view.h + 0.3 } };
+  return { starts, view: { ...view, h: view.h + 0.7 } };
 }

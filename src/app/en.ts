@@ -14,9 +14,6 @@ export const en: Strings = {
     test: 'Practice test',
   },
   controls: {
-    cut: 'Cut',
-    move: 'Move',
-    rotate: 'Rotate',
     grid: 'Grid',
     undo: 'Undo',
     hint: 'Hint',
@@ -56,8 +53,6 @@ export const en: Strings = {
     modes: { cut: 'Cut and build', assembly: 'Fill the shape' },
     cutOnly: 'First split the shape with one cut.',
     cutDone: 'The cut is done. Move and rotate the pieces onto the target shape.',
-    cutLocked: 'The cut is already done. Use Start over for a new cut.',
-    moveLocked: 'First split the shape with a cut.',
     notPlaced: 'A piece is not snapped to the grid. Drop it closer to the grid points.',
     outside: 'A piece sticks out of the target shape.',
     overlap: 'The pieces overlap.',

@@ -1,4 +1,4 @@
-.game { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.game { display: grid; grid-template-columns: minmax(0, max-content) 280px; justify-content: center; gap: 24px; align-items: start; }
 .game-side { display: grid; gap: 12px; }
 .area { margin: 0; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-weight: 600; color: var(--teal-900); }
 .status { margin: 0; padding: 14px; border-radius: 10px; background: var(--teal-100); color: var(--teal-900); min-height: 3.2em; }

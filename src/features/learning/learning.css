@@ -3,7 +3,7 @@
 .lesson-tabs button[aria-pressed='true'] { background: var(--teal-900); border-color: var(--teal-900); color: #fff; }
 .lesson-tabs .grid-toggle { margin-left: auto; }
 .lesson-tabs .grid-toggle[aria-pressed='true'] { background: var(--teal-700); border-color: var(--teal-700); }
-.lesson-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+.lesson-body { display: grid; grid-template-columns: minmax(0, 660px) 280px; justify-content: center; gap: 24px; align-items: start; }
 .lesson-note { margin: 0 0 10px; font-size: .9rem; color: var(--ink-soft); }
 .lesson-step, .lesson-live { margin-top: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .lesson-step h2 { margin: 0 0 4px; font-size: 1.1rem; color: var(--teal-900); }

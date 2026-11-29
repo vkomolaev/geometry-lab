@@ -12,9 +12,6 @@ export const cs = {
     test: 'Cvičný test',
   },
   controls: {
-    cut: 'Řezat',
-    move: 'Přesunout',
-    rotate: 'Otočit',
     grid: 'Mřížka',
     undo: 'Zpět',
     hint: 'Nápověda',
@@ -54,8 +51,6 @@ export const cs = {
     modes: { cut: 'Rozděl a slož', assembly: 'Slož obrazec' },
     cutOnly: 'Nejdřív rozděl útvar jedním řezem.',
     cutDone: 'Řez je hotový. Přesuň a otoč dílky na cílový obrazec.',
-    cutLocked: 'Řez už je hotový. Pro nový řez použij Znovu.',
-    moveLocked: 'Nejdřív rozděl útvar řezem.',
     notPlaced: 'Některý dílek není přichycený k mřížce. Pusť ho blíž k uzlům mřížky.',
     outside: 'Některý dílek přesahuje mimo cílový obrazec.',
     overlap: 'Dílky se překrývají.',

@@ -1,4 +1,4 @@
-.board { --ar: 1; --uh: 10; /* defaults; the component sets both inline from its view box */ display: block; width: 100%; height: auto; aspect-ratio: var(--ar); max-width: calc(max(var(--board-max), var(--uh) * var(--cell-min)) * var(--ar)); margin-inline: auto; touch-action: none; user-select: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.board { --ar: 1; --uh: 10; /* defaults; the component sets both inline from its view box */ display: block; width: calc(max(var(--board-max), var(--uh) * var(--cell-min)) * var(--ar)); max-width: 100%; height: auto; aspect-ratio: var(--ar); touch-action: none; user-select: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .board-bg { fill: transparent; }
 .board-grid line { stroke: var(--line); stroke-width: .03; }
 .board-target polygon { fill: var(--teal-100); stroke: var(--teal-500); stroke-width: .03; stroke-opacity: .5; }
@@ -12,8 +12,9 @@
 .rotate-handle { cursor: grab; }
 .rotate-handle line { stroke: var(--teal-500); stroke-width: .05; stroke-dasharray: .12 .1; pointer-events: none; }
 .rotate-handle circle { fill: #fff; stroke: var(--teal-500); stroke-width: .08; }
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.toolbar button { min-height: var(--tap); padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--teal-900); font: inherit; font-weight: 600; cursor: pointer; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.toolbar button { min-height: var(--tap); padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--teal-900); font: inherit; font-weight: 600; cursor: pointer; }
+.toolbar button.icon { min-width: var(--tap); padding: 0; font-size: 1.25rem; }
 .toolbar button:hover:not(:disabled) { background: var(--teal-100); }
 .toolbar button[aria-pressed='true'] { background: var(--teal-700); border-color: var(--teal-700); color: #fff; }
 .toolbar button:disabled { opacity: .45; cursor: not-allowed; }

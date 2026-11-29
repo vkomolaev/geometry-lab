@@ -17,7 +17,7 @@
 .test-task h2 { margin: 0; color: var(--teal-900); }
 .test-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-top: 12px; }
 .test-chosen { margin: 0; font-weight: 700; color: var(--teal-900); }
-.test-task { --board-max: max(340px, calc(100dvh - 360px)); }
+.test-task { --board-max: max(340px, calc(100dvh - 360px)); max-width: 720px; margin-inline: auto; }
 .picker-shape polygon { fill: var(--piece-teal); stroke: var(--piece-teal); stroke-width: .03; }
 .picker-point { cursor: pointer; outline: none; }
 .picker-point[aria-disabled='true'] { cursor: default; }

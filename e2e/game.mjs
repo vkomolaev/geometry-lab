@@ -30,8 +30,8 @@ await openLevel(2);
 ok((await levelBar()) === 'Úloha 2 z 3' && (await b.ev(`document.querySelector('.puzzle-picker button[aria-pressed="true"]').textContent.trim()`)) === '2', 'chip 2 opens level 2 and is pressed');
 
 // initial state
-const labels = await b.ev(`[...document.querySelectorAll('.toolbar button')].map(x=>x.textContent.trim()).join('|')`);
-ok(['Řezat', 'Přesunout', 'Otočit', 'Mřížka', 'Zpět', 'Nápověda', 'Zkontrolovat', 'Znovu'].every((l) => labels.includes(l)), 'all Czech controls visible: ' + labels);
+const labels = await b.ev(`[...document.querySelectorAll('.toolbar button')].map(x=>x.getAttribute('aria-label') || x.textContent.trim()).join('|')`);
+ok(['Otočit vlevo o 60°', 'Otočit vpravo o 60°', 'Mřížka', 'Zpět', 'Nápověda', 'Zkontrolovat', 'Znovu'].every((l) => labels.includes(l)), 'all Czech controls visible: ' + labels);
 ok(await b.ev(`!!document.querySelector('.board-target')`), 'target silhouette shown before cutting');
 ok(/Krok 1 ze 2/.test(await b.ev(`document.querySelector('.game-step').textContent`)) && /sestav rovnostranný trojúhelník/.test(await b.ev(`document.querySelector('.game-goal').textContent`)) && (await b.ev(`document.querySelector('.target-label')?.textContent`)) === 'Cíl', 'goal, step 1 of 2 and the target caption are shown');
 ok(/Obsah útvaru: 16 jednotkových trojúhelníků/.test(await b.ev('document.body.textContent')), 'area shown in unit triangles');
@@ -41,8 +41,7 @@ ok(await b.ev(`!!document.querySelector('.cut-hint') && !document.querySelector(
 // reference cut, second cut blocked, hints progressive
 await cut([2, 0], [0, 2]);
 ok((await b.ev(`document.querySelectorAll('.piece-body').length`)) === 2, 'cut produced two pieces');
-await click('Řezat');
-ok(/Pro nový řez použij Znovu/.test(await status()) && (await b.ev(`document.querySelectorAll('.cut-hit').length`)) === 0, 'second cut blocked until Znovu');
+ok((await b.ev(`document.querySelectorAll('.cut-hit').length`)) === 0, 'second cut blocked until Znovu');
 await click('Nápověda'); const h1 = await b.ev(`document.querySelectorAll('.board-hint polygon').length`);
 await click('Nápověda'); const h2 = await b.ev(`document.querySelectorAll('.board-hint polygon').length`);
 ok(h1 === 12 && h2 === 16, `progressive hint: ${h1} then ${h2} highlighted cells`);

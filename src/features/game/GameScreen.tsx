@@ -100,12 +100,6 @@ function PuzzleGame({ puzzle, onSolved, onNext }: { puzzle: Level; onSolved: () 
     backToCut(t.game.cutOnly);
   };
 
-  const modeButtons = (
-    <>
-      <button type="button" aria-pressed={phase === 'cut'} onClick={() => phase === 'assemble' && setStatus({ kind: 'info', text: t.game.cutLocked })}>{t.controls.cut}</button>
-      <button type="button" aria-pressed={phase === 'assemble'} onClick={() => phase === 'cut' && setStatus({ kind: 'info', text: t.game.moveLocked })}>{t.controls.move}</button>
-    </>
-  );
   const actionButtons = (
     <>
       <button type="button" onClick={onHint}>{t.controls.hint}</button>
@@ -146,9 +140,7 @@ function PuzzleGame({ puzzle, onSolved, onNext }: { puzzle: Level; onSolved: () 
           onUndo={onUndo}
           onReset={onReset}
           after={actionButtons}
-        >
-          {modeButtons}
-        </BoardToolbar>
+        />
       </div>
       <aside className="game-side">
         <p className="area">{t.sourceArea(area(puzzle.source))}</p>
