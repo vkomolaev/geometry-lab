@@ -11,6 +11,27 @@ Interactive geometry demo (Czech by default, English via the CS/EN switch in the
 
 Independent demo inspired by the published methods of Jana Slezáková (UPOL). Not endorsed by UPOL. All tasks are original and machine-verified. The test is an illustrative exercise, not an IQ test or a validated instrument.
 
+## O projektu
+
+Geometrická laboratoř je nezávislý demonstrační projekt zaměřený na interaktivní výuku matematiky a rozvoj geometrické představivosti.
+
+Projekt ukazuje možnosti využití moderních webových technologií ve vzdělávání, výzkumu a při digitalizaci didaktických materiálů.
+
+Aplikaci lze dále přizpůsobit konkrétním potřebám pedagogů, škol, univerzit a vzdělávacích institucí.
+
+### Možnosti spolupráce
+
+- Interaktivní výukové aplikace
+- Digitalizace didaktických materiálů
+- Matematické a vědecké vizualizace
+- Výzkumné a testovací nástroje
+- Interaktivní exponáty
+
+### Kontakt
+
+Vitalii Komolaiev — vývojář webových aplikací, Olomouc.
+E-mail: vykont@gmail.com · [LinkedIn](https://www.linkedin.com/in/vitaliykomolaev/)
+
 ## Run
 
 ```bash
@@ -57,7 +78,7 @@ openspec/         proposal, design, specs and tasks of this change
 - Point ordering requires a simple outline; the fixture code throws for an outline that touches itself at a node.
 - A visual web demo does not replace the tactile versions of the original aids for blind and low-vision pupils.
 - Verified in headless Chrome (desktop, tablet and phone sizes; emulated touch, pen and two-finger input; reduced motion), with a mouse smoke test in Firefox and WebKit. Not yet tried on a real iPad, iPhone or Android device.
-- Not deployed: there is no public URL yet. Deployment and contacting the author require explicit authorisation.
+- Deployed to GitHub Pages: https://vkomolaev.github.io/geometry-lab/
 - Test results stay in the browser's localStorage, anonymous (score and times only), and can be cleared from the test intro screen.
 
 ## Sources
