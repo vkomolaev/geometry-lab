@@ -54,7 +54,9 @@ const kb = await info('A'); ok(((kb.angle % 360) + 360) % 360 === 300 && !kb.fre
 // touch drag on a small scrollable viewport
 await b.send('Emulation.setDeviceMetricsOverride', { width: 420, height: 560, deviceScaleFactor: 2, mobile: true });
 await b.send('Emulation.setTouchEmulationEnabled', { enabled: true }); await sleep(300);
+await b.ev(`document.querySelector('.shell').style.paddingBottom = '600px'`); // the page now fits 560 px; force a scroll range
 const sy = await b.ev('document.scrollingElement.scrollHeight > innerHeight'); ok(sy, 'page is scrollable at this viewport');
+await b.ev(`document.querySelector('[aria-label="Dílek A"]').scrollIntoView({ block: 'center' })`); await sleep(100);
 const s0 = await b.ev('scrollY'); const T0 = await info('A'); g = await grabPoint('A');
 await b.touch('touchStart', g.x, g.y); for (let i = 1; i <= 10; i++) await b.touch('touchMove', g.x + i * 3, g.y - i * 6); await b.touch('touchEnd'); await sleep(100);
 const T1 = await info('A'); const s1 = await b.ev('scrollY');

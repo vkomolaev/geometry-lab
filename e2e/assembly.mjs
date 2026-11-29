@@ -26,13 +26,13 @@ async function place(id, pose) {
 // switcher keeps each game's level; the chosen game survives a reload
 await openLevel(2);
 await click('Slož obrazec');
-ok((await b.ev(`document.querySelector('.game-switch [aria-pressed="true"]').textContent`)) === 'Slož obrazec' && /Vyber správné dílky/.test(await goal()) && (await levelBar()) === 'Úloha 1 z 3', 'switcher opens "Slož obrazec" on level 1');
-ok((await b.ev(`document.querySelectorAll('.piece').length`)) === 5 && (await b.ev(`!!document.querySelector('.board-target') && document.querySelector('.target-label')?.textContent === 'Cíl'`)) && /Obsah cíle: 16 /.test(await b.ev('document.body.textContent')), 'level 1: outline captioned Cíl, area 16 and 5 pieces');
+ok((await b.ev(`document.querySelector('.game-switch [aria-pressed="true"]').textContent`)) === 'Slož obrazec' && /Vyplň dílky/.test(await goal()) && (await levelBar()) === 'Úloha 1 z 3', 'switcher opens "Slož obrazec" on level 1');
+ok((await b.ev(`document.querySelectorAll('.piece').length`)) === 3 && (await b.ev(`!!document.querySelector('.board-target') && document.querySelector('.target-label')?.textContent === 'Cíl'`)) && /Obsah cíle: 16 /.test(await b.ev('document.body.textContent')), 'level 1: outline captioned Cíl, area 16 and 5 pieces');
 await click('Rozděl a slož');
 ok((await levelBar()) === 'Úloha 2 z 3', 'cut game kept its level 2');
 await click('Slož obrazec');
 await b.ev('location.reload()'); await sleep(800);
-ok(/Vyber správné dílky/.test(await goal()), 'last chosen game is open after reload');
+ok(/Vyplň dílky/.test(await goal()), 'last chosen game is open after reload');
 
 // hints highlight places without moving pieces
 const start = await transforms();
@@ -40,27 +40,36 @@ await click('Nápověda'); const h1 = await b.ev(`document.querySelectorAll('.bo
 await click('Nápověda'); const h2 = await b.ev(`document.querySelectorAll('.board-hint polygon').length`);
 ok(h1 > 0 && h2 > h1 && (await transforms()) === start, `progressive hint: ${h1} then ${h2} cells, pieces unmoved`);
 
+// "Přehrát řešení" animates the pieces into the outline; "Znovu" returns them
+const playBtn = `[...document.querySelectorAll('button')].find(x=>x.textContent.includes('Přehrát řešení'))`;
+await b.ev(`${playBtn}.click()`); await sleep(100);
+ok(await b.ev(`${playBtn}.disabled`), 'play button is disabled while the animation runs');
+await sleep(4200);
+ok(/Takto dílky/.test(await status()) && (await transforms()) !== start && (await b.ev(`!document.querySelector('.rotate-handle')`)), 'solution played: pieces moved, board locked: ' + (await status()));
+await click('Znovu');
+ok((await transforms()) === start, 'Znovu after the animation returns all pieces to the tray');
+
 // check messages: sticking out, then a gap
-ok(await place('D', { k: 0, dq: -1, dr: 3 }), 'piece D placed across the outline edge');
+ok(await place('C', { k: 2, dq: -1, dr: 3 }), 'piece C placed across the outline edge');
 await click('Zkontrolovat');
 ok(/přečnívá/.test(await status()), 'sticking out reported: ' + (await status()));
 await click('Znovu');
 ok((await transforms()) === start, 'Znovu returns all pieces to the tray');
-ok(await place('A', { k: 5, dq: 0, dr: 0 }), 'piece A placed inside');
+ok(await place('A', { k: 5, dq: 3, dr: 0 }), 'piece A placed inside');
 await click('Zkontrolovat');
-ok(/Zbývá nepokryto: 11 /.test(await status()), 'gap count reported: ' + (await status()));
+ok(/Zbývá nepokryto: 10 /.test(await status()), 'gap count reported: ' + (await status()));
 
-// solve with the second solution (C and B), distractors D and E stay outside
-ok(await place('C', { k: 5, dq: 1, dr: 3 }) && (await place('B', { k: 3, dq: 0, dr: 1 })), 'second solution placed');
-ok(/^Hotovo!/.test(await status()) && /3 dílky/.test(await status()) && (await b.ev(`!document.querySelector('.rotate-handle')`)), 'solved automatically with the spare pieces outside: ' + (await status()));
+// solve: A is already in place, add B and C
+ok((await place('B', { k: 3, dq: 0, dr: 4 })) && (await place('C', { k: 2, dq: 1, dr: 3 })), 'solution placed');
+ok(/^Hotovo!/.test(await status()) && /3 dílky/.test(await status()) && (await b.ev(`!document.querySelector('.rotate-handle')`)), 'solved automatically: ' + (await status()));
 await sleep(1400);
 ok(await b.ev(`!document.querySelector('.is-blinking') && !document.querySelector('.target-label')`), 'blink ends, outline merged');
 await click('Další úloha');
-ok((await levelBar()) === 'Úloha 2 z 3' && (await b.ev(`document.querySelectorAll('.piece').length`)) === 8 && (await b.ev(`document.querySelector('.puzzle-picker button[aria-label^="Úloha 1"]').getAttribute('aria-label')`)) === 'Úloha 1, splněno', 'Next opens level 2; level 1 completed');
+ok((await levelBar()) === 'Úloha 2 z 3' && (await b.ev(`document.querySelectorAll('.piece').length`)) === 5 && (await b.ev(`document.querySelector('.puzzle-picker button[aria-label^="Úloha 1"]').getAttribute('aria-label')`)) === 'Úloha 1, splněno', 'Next opens level 2; level 1 completed');
 
 // last level: its unique solution, then no Next
 await openLevel(3);
-const sol3 = [['A', { k: 1, dq: -2, dr: 0 }], ['C', { k: 2, dq: 0, dr: -1 }], ['D', { k: 1, dq: -1, dr: -2 }], ['B', { k: 4, dq: -2, dr: -1 }]];
+const sol3 = [['B', { k: 0, dq: -3, dr: 1 }], ['D', { k: 1, dq: -1, dr: 0 }], ['A', { k: 3, dq: -3, dr: 2 }], ['C', { k: 0, dq: -2, dr: 2 }]];
 let placedAll = true; for (const [id, pose] of sol3) placedAll = (await place(id, pose)) && placedAll;
 ok(placedAll && /^Hotovo!/.test(await status()) && (await b.ev(`!document.querySelector('.next-level')`)), 'level 3 solved by its unique solution, no Next');
 b.close();
@@ -70,6 +79,6 @@ b = await launch('http://localhost:4173/#/hra', { width: 390, height: 844, port:
 await b.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 await b.ev(`localStorage.setItem('geometricka-laborator:game-mode:v1', 'assembly'); localStorage.setItem('geometricka-laborator:assembly-progress:v1', JSON.stringify({ current: 'a3', done: [] })); location.reload()`); await sleep(800);
 const r = await b.ev(`(() => { const s=document.querySelector('svg.board'); const br=s.getBoundingClientRect(); const ps=[...s.querySelectorAll('polygon')].map(p=>p.getBoundingClientRect()); return { side: s.getScreenCTM().a, sw: document.documentElement.scrollWidth, inside: ps.every(q=>q.left>=br.left-0.5&&q.right<=br.right+0.5&&q.top>=br.top-0.5&&q.bottom<=br.bottom+0.5), n: document.querySelectorAll('.piece').length, bar: document.querySelector('.level-title').textContent }; })()`);
-ok(r.bar === 'Úloha 3 z 3' && r.n === 9 && r.inside, `phone level 3: outline and ${r.n} pieces inside the board`);
+ok(r.bar === 'Úloha 3 z 3' && r.n === 4 && r.inside, `phone level 3: outline and ${r.n} pieces inside the board`);
 ok(r.side >= 40 && r.sw <= 390, `phone level 3: lattice side ${r.side.toFixed(1)} px, page width ${r.sw}`);
 b.close(); console.log(fails ? `${fails} FAILED` : 'ALL PASSED'); process.exit(fails ? 1 : 0);

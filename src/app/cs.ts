@@ -37,8 +37,10 @@ export const cs = {
     keyStart: 'Začátek řezu vybrán. Vyber druhý bod a potvrď klávesou Enter.',
   },
   assembly: {
-    goal: { triangle: 'Vyber správné dílky a vyplň jimi celý obrys trojúhelníku. Některé dílky přebývají.', hexagon: 'Vyber správné dílky a vyplň jimi celý obrys šestiúhelníku. Některé dílky přebývají.' },
-    start: 'Přetáhni dílky do obrysu a otáčej je. Nepotřebné dílky nech venku.',
+    goal: { triangle: 'Vyplň dílky celý obrys trojúhelníku. Všechny dílky se použijí.', hexagon: 'Vyplň dílky celý obrys šestiúhelníku. Všechny dílky se použijí.' },
+    start: 'Přetáhni dílky do obrysu a otáčej je.',
+    play: 'Přehrát řešení',
+    shown: 'Takto dílky do sebe zapadají. Stiskni „Znovu“ a zkus to sám.',
     sticksOut: 'Některý dílek přečnívá přes obrys. Vlož ho celý dovnitř, nebo ho nech venku.',
     hint: 'Zvýrazněné místo patří jednomu z dílků.',
     success: (n: number, hints: number) => `Hotovo! Obrys jsi přesně vyplnil(a) ${n} dílky.${hints ? ` Použité nápovědy: ${hints}.` : ''}`,
@@ -83,7 +85,6 @@ export const cs = {
     next: 'Další',
     restart: 'Od začátku',
     playAll: 'Přehrát celou ukázku',
-    skip: 'Přeskočit animaci',
     step: (i: number, n: number) => `Krok ${i} z ${n}`,
     principleTitle: 'Proč se obsah nemění?',
     principle:

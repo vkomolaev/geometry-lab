@@ -39,8 +39,10 @@ export const en: Strings = {
     keyStart: 'Cut start selected. Choose the second point and confirm with Enter.',
   },
   assembly: {
-    goal: { triangle: 'Pick the right pieces and fill the whole triangle outline with them. Some pieces are spare.', hexagon: 'Pick the right pieces and fill the whole hexagon outline with them. Some pieces are spare.' },
-    start: 'Drag the pieces into the outline and rotate them. Leave the spare pieces outside.',
+    goal: { triangle: 'Fill the whole triangle outline with the pieces. Every piece is used.', hexagon: 'Fill the whole hexagon outline with the pieces. Every piece is used.' },
+    start: 'Drag the pieces into the outline and rotate them.',
+    play: 'Play the solution',
+    shown: 'This is how the pieces fit. Press “Start over” to try it yourself.',
     sticksOut: 'A piece sticks out of the outline. Put it fully inside or leave it outside.',
     hint: 'The highlighted place belongs to one of the pieces.',
     success: (n: number, hints: number) => `Done! You filled the outline exactly with ${n} pieces.${hints ? ` Hints used: ${hints}.` : ''}`,
@@ -85,7 +87,6 @@ export const en: Strings = {
     next: 'Next',
     restart: 'From the start',
     playAll: 'Play the whole demo',
-    skip: 'Skip animation',
     step: (i: number, n: number) => `Step ${i} of ${n}`,
     principleTitle: 'Why does the area stay the same?',
     principle:

@@ -33,7 +33,7 @@ function Counts({ pieces, show }: { pieces: readonly PieceState[]; show: boolean
 function Demo({ grid }: { grid: boolean }) {
   const [step, setStep] = useState(0);
   const [pieces, setPieces] = useState<readonly PieceState[]>(LESSON_STEPS[0].pieces);
-  const { play, skip, playing } = usePlayback();
+  const { play, playing } = usePlayback();
   const s = LESSON_STEPS[step];
 
   const goTo = (next: number) => {
@@ -69,18 +69,17 @@ function Demo({ grid }: { grid: boolean }) {
           </>
         }
       />
+      <div className="toolbar" role="toolbar" aria-label={t.aria.lessonControls}>
+        <button type="button" disabled={step === 0 || playing} onClick={() => goTo(step - 1)}>{t.lesson.prev}</button>
+        <button type="button" className="primary" disabled={step === LESSON_STEPS.length - 1 || playing} onClick={() => goTo(step + 1)}>{t.lesson.next}</button>
+        <button type="button" disabled={playing} onClick={playAll}>{t.lesson.playAll}</button>
+        <button type="button" disabled={playing} onClick={() => { setStep(0); setPieces(LESSON_STEPS[0].pieces); }}>{t.lesson.restart}</button>
+      </div>
       <div className="lesson-step" aria-live="polite">
         <p className="lesson-step-index">{t.lesson.step(step + 1, LESSON_STEPS.length)}</p>
         <h2>{t.lesson.steps[step].title}</h2>
         <p>{t.lesson.steps[step].text}</p>
         {grid && <p className="lesson-count">{s.split ? t.lesson.sum(sizes[0], sizes[1]) : t.lesson.whole(16)}</p>}
-      </div>
-      <div className="toolbar" role="toolbar" aria-label={t.aria.lessonControls}>
-        <button type="button" disabled={step === 0 || playing} onClick={() => goTo(step - 1)}>{t.lesson.prev}</button>
-        <button type="button" className="primary" disabled={step === LESSON_STEPS.length - 1 || playing} onClick={() => goTo(step + 1)}>{t.lesson.next}</button>
-        <button type="button" disabled={playing} onClick={playAll}>{t.lesson.playAll}</button>
-        {playing && <button type="button" onClick={skip}>{t.lesson.skip}</button>}
-        <button type="button" disabled={playing} onClick={() => { setStep(0); setPieces(LESSON_STEPS[0].pieces); }}>{t.lesson.restart}</button>
       </div>
     </div>
   );

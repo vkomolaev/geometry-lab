@@ -41,9 +41,9 @@ export const PIECES: readonly AssemblyPiece[] = [
 ];
 
 export const ASSEMBLY_LEVELS: readonly AssemblyLevel[] = [
-  { id: 'a1', targetKind: 'triangle', target: triangle(4), tray: ['p1', 'p2', 'p3', 'p5', 'p4'] },
-  { id: 'a2', targetKind: 'triangle', target: triangle(5), tray: ['p4', 'p5', 'p3', 'p6', 'p7', 'p11', 'p8', 'p9'] },
-  { id: 'a3', targetKind: 'hexagon', target: hexagon(2), tray: ['p8', 'p9', 'p10', 'p11', 'p6', 'p2', 'p4', 'p3', 'p5'] },
+  { id: 'a1', targetKind: 'triangle', target: triangle(4), tray: ['p2', 'p1', 'p4'] },
+  { id: 'a2', targetKind: 'triangle', target: triangle(5), tray: ['p4', 'p7', 'p5', 'p3', 'p6'] },
+  { id: 'a3', targetKind: 'hexagon', target: hexagon(2), tray: ['p9', 'p11', 'p8', 'p10'] },
 ];
 
 export const trayPieces = (l: AssemblyLevel): AssemblyPiece[] => l.tray.map((id) => PIECES.find((p) => p.id === id)!);

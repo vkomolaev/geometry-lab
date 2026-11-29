@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
 import { t } from '../../app/i18n';
 import { BoardToolbar, PieceBoard, ShapeCells } from '../../components/PieceBoard';
-import { boardReducer, createBoardState, pieceAt } from '../../components/boardState';
-import { prefersReducedMotion } from '../../components/usePlayback';
+import { type PieceState, boardReducer, createBoardState, pieceAt } from '../../components/boardState';
+import { prefersReducedMotion, usePlayback } from '../../components/usePlayback';
 import { findAssemblies, validateAssembly } from '../../geometry/assembly';
 import { type Shape, applyPose, area } from '../../geometry/lattice';
 import { type AssemblyLevel, trayPieces } from '../../tasks/assembly';
@@ -26,6 +26,8 @@ export function AssemblyGame({ level, onSolved, onNext }: { level: AssemblyLevel
   const [regions, setRegions] = useState<readonly Shape[]>([]);
   const [hints, setHints] = useState(0);
   const [merged, setMerged] = useState(false);
+  const [demo, setDemo] = useState<readonly PieceState[] | null>(null);
+  const { play, playing } = usePlayback(1000);
 
   const placed = state.pieces.map((p) => ({ shape: p.shape, pose: p.pose }));
   const result = validateAssembly(level.target, placed);
@@ -45,7 +47,7 @@ export function AssemblyGame({ level, onSolved, onNext }: { level: AssemblyLevel
 
   // The solution agreeing with most pieces already in place drives the hint.
   const onHint = () => {
-    if (solved) return;
+    if (solved || demo) return;
     const n = Math.min(hints + 1, solutions[0].length);
     setHints((h) => h + 1);
     const inPlace = new Set(state.pieces.filter((p) => p.pose).map((p) => `${p.id}:${cellsKey(applyPose(p.shape, p.pose!))}`));
@@ -57,13 +59,24 @@ export function AssemblyGame({ level, onSolved, onNext }: { level: AssemblyLevel
   };
 
   const onCheck = () => {
+    if (demo) return;
     setRegions([]);
     if (solved) return setStatus({ kind: 'success', text: t.assembly.success(usedCount, hints) });
     const text = result.state === 'not-placed' ? t.game.notPlaced : result.state === 'outside' ? t.assembly.sticksOut : result.state === 'overlap' ? t.game.overlap : t.uncovered(result.uncovered);
     setStatus({ kind: 'error', text });
   };
 
+  // Moves the pieces one by one from the tray into the first stored solution.
+  const onPlay = () => {
+    dispatch({ type: 'reset' });
+    setRegions([]);
+    const frames: PieceState[][] = [initial.slice()];
+    for (const x of solutions[0]) frames.push(frames[frames.length - 1].map((p) => (p.id === x.pieceId ? pieceAt(p.id, p.shape, x.pose, p.color) : p)));
+    play(frames, setDemo, () => setStatus({ kind: 'info', text: t.assembly.shown }));
+  };
+
   const onReset = () => {
+    setDemo(null);
     dispatch({ type: 'reset' });
     setRegions([]);
     setHints(0);
@@ -73,17 +86,20 @@ export function AssemblyGame({ level, onSolved, onNext }: { level: AssemblyLevel
   const unused = state.pieces.filter((p) => !p.pose || ![...applyPose(p.shape, p.pose).keys()].some((id) => level.target.has(id)));
   return (
     <div className="game">
-      <p className="game-goal">{t.assembly.goal[level.targetKind]}</p>
+      <div className="game-goal-row">
+        <p className="game-goal">{t.assembly.goal[level.targetKind]}</p>
+        <button type="button" className="play-solution" disabled={solved || playing} onClick={onPlay}>▶ {t.assembly.play}</button>
+      </div>
       <div className="game-board">
-        <div className={`assembly-board${solved ? (merged ? ' solved' : ' solved is-blinking') : ''}`} style={{ maxWidth: `calc(90dvh * ${(layout.view.w / layout.view.h).toFixed(3)})` }}>
+        <div className={`assembly-board${solved ? (merged ? ' solved' : ' solved is-blinking') : ''}`}>
           <PieceBoard
-            state={merged ? createBoardState([pieceAt('W', level.target, { k: 0, dq: 0, dr: 0 }), ...unused]) : state}
+            state={demo ? createBoardState(demo) : merged ? createBoardState([pieceAt('W', level.target, { k: 0, dq: 0, dr: 0 }), ...unused]) : state}
             dispatch={dispatch}
             view={layout.view}
             showGrid={grid}
             target={level.target}
             targetLabel={solved ? undefined : t.game.targetLabel}
-            disabled={solved}
+            disabled={solved || demo !== null}
             below={regions.length ? <g className="board-hint" pointerEvents="none">{regions.map((r, i) => <ShapeCells key={i} shape={r} />)}</g> : undefined}
             label={t.aria.workBoard}
           />

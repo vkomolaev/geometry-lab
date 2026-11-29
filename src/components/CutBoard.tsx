@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { type CSSProperties, useLayoutEffect, useRef, useState } from 'react';
 import { t } from '../app/i18n';
 import { type CutReason, boundaryNodes, evaluateCut } from '../geometry/cuts';
 import { type Node, type Shape, toXY } from '../geometry/lattice';
@@ -83,7 +83,7 @@ export function CutBoard({ shape, view, showGrid, onCut, disabled, hint, target,
 
   return (
     <>
-      <svg ref={svgRef} className="board" viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`} role="group" aria-label={label}>
+      <svg ref={svgRef} className="board" style={{ '--ar': view.w / view.h, '--uh': view.h } as CSSProperties} viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`} role="group" aria-label={label}>
         <rect className="board-bg" x={view.x} y={-(view.y + view.h)} width={view.w} height={view.h} />
         {showGrid && <Grid view={view} />}
         {target && <ShapeCells shape={target} className="board-target" />}

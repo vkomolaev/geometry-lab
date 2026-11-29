@@ -45,8 +45,10 @@ export function App() {
       </header>
       {/* remount on language change so strings held in component state are re-read */}
       <main key={lang} id="obsah" className="stage">
-        <h1>{label(route).title}</h1>
-        <p className="hint">{label(route).hint}</p>
+        <div className="stage-head">
+          <h1>{label(route).title}</h1>
+          <p className="hint">({label(route).hint})</p>
+        </div>
         {route === 'hra' ? <GameScreen /> : route === 'vyuka' ? <LessonScreen /> : <TestScreen />}
       </main>
       <footer className="footer">

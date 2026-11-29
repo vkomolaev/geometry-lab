@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { t } from '../../app/i18n';
 import { Outline, type View } from '../../components/PieceBoard';
 import { type Node, type Shape, toXY } from '../../geometry/lattice';
@@ -20,7 +21,7 @@ export function CutPicker({ polygon, points, picks, onPick, readOnly, view, labe
   const labels = labelPositions(polygon, points);
   const line = picks.length === 2 ? picks.map(toXY) : null;
   return (
-    <svg className="board picker" viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`} role="group" aria-label={label}>
+    <svg className="board picker" style={{ '--ar': view.w / view.h, '--uh': view.h } as CSSProperties} viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`} role="group" aria-label={label}>
       <g className="picker-shape">
         {[...polygon.values()].map((cell) => <polygon key={cell.id} points={cell.nodes.map((n) => `${toXY(n).x},${-toXY(n).y}`).join(' ')} />)}
       </g>

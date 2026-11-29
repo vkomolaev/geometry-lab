@@ -1,4 +1,4 @@
-.board { display: block; width: 100%; height: auto; max-height: 70dvh; touch-action: none; user-select: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.board { --ar: 1; --uh: 10; /* defaults; the component sets both inline from its view box */ display: block; width: 100%; height: auto; aspect-ratio: var(--ar); max-width: calc(max(var(--board-max), var(--uh) * var(--cell-min)) * var(--ar)); margin-inline: auto; touch-action: none; user-select: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .board-bg { fill: transparent; }
 .board-grid line { stroke: var(--line); stroke-width: .03; }
 .board-target polygon { fill: var(--teal-100); stroke: var(--teal-500); stroke-width: .03; stroke-opacity: .5; }
@@ -23,7 +23,7 @@
 .cut-point { outline: none; }
 .cut-point:focus-visible .cut-hit { stroke: var(--teal-500); stroke-width: .07; }
 .cut-line { stroke-width: .12; stroke-linecap: round; pointer-events: none; }
-.cut-line.is-valid { stroke: var(--teal-500); }
+.cut-line.is-valid { stroke: var(--cut); }
 .cut-line.is-invalid { stroke: #c0453a; stroke-dasharray: .25 .2; }
 .cut-message { min-height: 1.6em; margin: 8px 0 0; color: var(--ink-soft); }
 .cut-hint { stroke: var(--piece-amber); stroke-width: .2; stroke-linecap: round; stroke-opacity: .8; pointer-events: none; }

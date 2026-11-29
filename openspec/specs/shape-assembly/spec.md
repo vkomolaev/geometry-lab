@@ -20,20 +20,17 @@ The set SHALL be designed independently of the published Trojúhelníkové puzzl
 ### Requirement: Three verified levels
 The game SHALL offer 3 levels. Each level SHALL have:
 - an outline: a triangle of side 4, a triangle of side 5 and a regular hexagon of side 2, in that order;
-- a tray of pieces taken from the set.
+- a tray of pieces taken from the set, exactly the pieces of one filling: there are no spare pieces.
 
-Each level SHALL have at least one exact filling of the outline by a subset of its tray, using translation and 60° rotations only, without mirroring. Tests SHALL verify this.
+Each level SHALL have at least one exact filling of the outline by its whole tray, using translation and 60° rotations only, without mirroring. Tests SHALL verify this.
 
 Solutions SHALL be counted up to a rotation of the whole outline: a filling and its rotated copy count once.
 
-The levels SHALL get harder in order:
-- each tray holds more distractor pieces than the one before (a piece used in no solution counts as a distractor);
-- the solution count never increases;
-- the last level has exactly one solution.
+The last level SHALL have exactly one solution.
 
 #### Scenario: Ladder is verified
 - **WHEN** the fixture tests enumerate every exact filling of each level's outline by its tray
-- **THEN** every level has at least one filling, distractor counts strictly increase, solution counts never increase and level 3 has exactly one
+- **THEN** every level has at least one filling, every tray piece is used in every filling and level 3 has exactly one
 
 ### Requirement: Fill the outline on one board
 The game SHALL show the outline and the level's pieces on one board, with every piece starting outside the outline and no two pieces overlapping. The player SHALL move pieces by dragging and rotate them in 60° steps with the same controls as the cut game:
@@ -62,10 +59,6 @@ This SHALL hold for any such arrangement, not only a stored one.
 
 #### Scenario: Alternative filling accepted
 - **WHEN** on a level with more than one solution the user fills the outline with a valid subset different from the first stored solution
-- **THEN** the success state appears
-
-#### Scenario: Unused pieces do not block success
-- **WHEN** the outline is filled exactly and the distractor pieces lie outside it
 - **THEN** the success state appears
 
 ### Requirement: Check reports the arrangement state

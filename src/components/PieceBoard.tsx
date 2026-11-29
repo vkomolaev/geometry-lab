@@ -1,4 +1,4 @@
-import { type PointerEvent as RPointerEvent, type ReactNode, useLayoutEffect, useRef } from 'react';
+import { type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode, useLayoutEffect, useRef } from 'react';
 import { cellsByEdge } from '../geometry/cuts';
 import { type Cell, type Shape, toXY } from '../geometry/lattice';
 import { centroid, freeAroundCentre, freeCentre } from '../geometry/snap';
@@ -136,6 +136,7 @@ export function PieceBoard({ state, dispatch, view, showGrid, target, below, abo
     <svg
       ref={svgRef}
       className="board"
+      style={{ '--ar': view.w / view.h, '--uh': view.h } as CSSProperties}
       viewBox={`${view.x} ${-(view.y + view.h)} ${view.w} ${view.h}`}
       role="group"
       aria-label={label}

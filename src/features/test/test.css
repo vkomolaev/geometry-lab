@@ -17,7 +17,7 @@
 .test-task h2 { margin: 0; color: var(--teal-900); }
 .test-actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin-top: 12px; }
 .test-chosen { margin: 0; font-weight: 700; color: var(--teal-900); }
-.picker { max-height: 62dvh; }
+.test-task { --board-max: max(340px, calc(100dvh - 360px)); }
 .picker-shape polygon { fill: var(--piece-teal); stroke: var(--piece-teal); stroke-width: .03; }
 .picker-point { cursor: pointer; outline: none; }
 .picker-point[aria-disabled='true'] { cursor: default; }
@@ -36,7 +36,7 @@
 .is-bad { color: #a8392d; font-weight: 700; }
 .review-cut { stroke-width: .12; stroke-linecap: round; }
 .review-cut.is-user { stroke: #c0453a; stroke-dasharray: .25 .18; }
-.review-cut.is-user.is-correct { stroke: var(--teal-500); stroke-dasharray: none; }
+.review-cut.is-user.is-correct { stroke: var(--cut); stroke-dasharray: none; }
 .review-cut.is-correct-cut { stroke: var(--piece-amber); stroke-opacity: .85; }
 .test-legend { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--ink-soft); }
 .swatch { display: inline-block; width: 22px; height: 4px; border-radius: 2px; }

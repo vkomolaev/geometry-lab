@@ -8,7 +8,7 @@ const info = (id) => b.ev(`(() => { const g=[...${vis}.querySelectorAll('.piece'
 const text = (sel) => b.ev(`${vis}.querySelector('${sel}')?.textContent ?? ''`);
 const scr = (X, Y) => b.ev(`(() => { const s=${vis}.querySelector('svg.board'); const p=s.createSVGPoint(); p.x=${X}; p.y=${-Y}; const c=p.matrixTransform(s.getScreenCTM()); return {x:c.x,y:c.y,scale:s.getScreenCTM().a}; })()`);
 const grabPoint = (id) => b.ev(`(() => { const g=[...${vis}.querySelectorAll('.piece')].find(p=>p.querySelector('[aria-label="Dílek ${id}"]')); for (const poly of g.querySelectorAll('.piece-body polygon')) { const r=poly.getBoundingClientRect(); const x=r.x+r.width/2, y=r.y+r.height*0.62; if (document.elementFromPoint(x,y)?.closest('.piece')===g) return {x,y}; } return null; })()`);
-const settle = async () => { for (let i = 0; i < 60; i++) { if (!(await b.ev(`[...document.querySelectorAll('button')].some(x=>x.textContent==='Přeskočit animaci')`))) return; await sleep(50); } };
+const settle = async () => { for (let i = 0; i < 60; i++) { if (!(await b.ev(`[...document.querySelectorAll('button')].some(x=>x.textContent==='Od začátku' && x.disabled)`))) return; await sleep(50); } };
 const drag = async (a, c) => { await b.mouse('mousePressed', a.x, a.y); for (let i = 1; i <= 10; i++) await b.mouse('mouseMoved', a.x + ((c.x - a.x) * i) / 10, a.y + ((c.y - a.y) * i) / 10); await b.mouse('mouseReleased', c.x, c.y); await sleep(60); };
 async function place(id, pose) {
   const g = await grabPoint(id); await b.mouse('mousePressed', g.x, g.y); await b.mouse('mouseReleased', g.x, g.y); await sleep(40);
@@ -33,14 +33,13 @@ for (let i = 0; i < 4; i++) { await click('Další'); await settle(); }
 const fin = await info('A');
 ok(Math.abs(fin.angle - 180) < 1e-9 && Math.abs(fin.x - 4) < 1e-9 && Math.abs(fin.y) < 1e-9 && !fin.free, 'last step shows the half-turned piece in place');
 ok(/4 \+ 12 = 16 jednotkových trojúhelníků/.test(await text('.lesson-count')), 'counts 4 + 12 = 16 with grid on');
-// animation runs (free mid-way) and can be skipped
+// animation runs (free mid-way) and ends on the last step
 await click('Od začátku'); await click('Přehrát celou ukázku'); await sleep(450);
 ok((await info('A')).free, 'mid-animation the piece is between lattice poses');
-const midSteps = await b.ev(`!!${vis}.querySelector('button[class=""], button') && [...${vis}.querySelectorAll('button')].some(x=>x.textContent==='Přeskočit animaci')`);
-ok(midSteps, 'skip button offered while playing');
-await click('Přeskočit animaci'); await sleep(50);
+ok(await b.ev(`![...${vis}.querySelectorAll('button')].some(x=>x.textContent==='Přeskočit animaci')`), 'no skip button while playing, the toolbar keeps its layout');
+for (let i = 0; i < 40 && !/Krok 5 z 5/.test(await text('.lesson-step-index')); i++) await sleep(250);
 const sk = await info('A');
-ok(/Krok 5 z 5/.test(await text('.lesson-step-index')) && Math.abs(sk.angle - 180) < 1e-9, 'skip jumps to the final arrangement');
+ok(/Krok 5 z 5/.test(await text('.lesson-step-index')) && Math.abs(sk.angle - 180) < 1e-9, 'animation ends on the final arrangement');
 // reduced motion
 await b.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 await click('Od začátku'); await click('Přehrát celou ukázku'); await sleep(30);

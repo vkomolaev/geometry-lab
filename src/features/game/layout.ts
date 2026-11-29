@@ -49,7 +49,7 @@ export function layoutAssembly(outline: Shape, pieces: readonly Shape[], row = N
     const b = bounds(piece);
     const xmin = o.minX - 1;
     const xmax = xmin + Math.max(o.maxX - o.minX + 2, row, b.maxX - b.minX);
-    const drTop = Math.floor((o.minY - 1 - b.maxY) / h);
+    const drTop = Math.floor((o.minY - h - b.maxY) / h + 1e-9);
     for (let dr = drTop; dr > drTop - 200; dr--) {
       for (let dq = Math.ceil(xmin - b.minX - dr / 2); dq + dr / 2 + b.maxX <= xmax; dq++) {
         const moved = applyPose(piece, { k: 0, dq, dr });
@@ -62,5 +62,7 @@ export function layoutAssembly(outline: Shape, pieces: readonly Shape[], row = N
     }
     throw new Error('No room for a piece');
   });
-  return { starts, view: fitView(placed, 0.6) };
+  const view = fitView(placed, 0.6);
+  // Extra headroom keeps the target caption inside the board.
+  return { starts, view: { ...view, h: view.h + 0.3 } };
 }

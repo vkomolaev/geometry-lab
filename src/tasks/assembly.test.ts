@@ -34,17 +34,16 @@ describe('assembly levels', () => {
     return { tray, sols, distractors: tray.length - used.size };
   });
 
-  it('has 3 levels with outlines triangle 4, triangle 5, hexagon 2 and trays of at most 9', () => {
+  it('has 3 levels with outlines triangle 4, triangle 5, hexagon 2 and trays of at most 9 pieces', () => {
     expect(ASSEMBLY_LEVELS.map((l) => congruenceKey(l.target))).toEqual([triangle(4), triangle(5), hexagon(2)].map(congruenceKey));
     for (const s of stats) expect(s.tray.length).toBeLessThanOrEqual(9);
     expect(new Set(ASSEMBLY_LEVELS.map((l) => l.id)).size).toBe(3);
   });
 
-  it('is solvable, with strictly more distractors, no more solutions, and a unique last level', () => {
-    for (const s of stats) expect(s.sols.length).toBeGreaterThan(0);
-    for (let i = 1; i < stats.length; i++) {
-      expect(stats[i].distractors).toBeGreaterThan(stats[i - 1].distractors);
-      expect(stats[i].sols.length).toBeLessThanOrEqual(stats[i - 1].sols.length);
+  it('is solvable, uses every tray piece in every solution, and has a unique last level', () => {
+    for (const s of stats) {
+      expect(s.sols.length).toBeGreaterThan(0);
+      expect(s.distractors).toBe(0);
     }
     expect(stats[2].sols).toHaveLength(1);
   });
